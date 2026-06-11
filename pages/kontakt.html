@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kontakt – NOVA Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.page-hero { margin-top: 70px; background: linear-gradient(135deg, var(--blush), var(--cream)); padding: 80px 60px; text-align: center; }
+.page-hero .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rose); margin-bottom: 14px; }
+.page-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(36px, 5vw, 60px); font-weight: 900; }
+.page-hero h1 em { font-style: italic; color: var(--rose); }
+.page-hero p { margin-top: 16px; font-size: 15px; color: var(--mid); max-width: 480px; margin-left: auto; margin-right: auto; line-height: 1.7; }
+.contact-wrap { display: grid; grid-template-columns: 1fr; max-width: 720px; margin: 0 auto; }
+.contact-form-side { padding: 70px 60px; background: var(--white); }
+.contact-form-side h2 { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 900; margin-bottom: 36px; }
+.form-group { margin-bottom: 22px; position: relative; }
+.form-group label { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); margin-bottom: 8px; }
+.form-group input, .form-group textarea, .form-group select {
+  width: 100%; padding: 14px 18px; border: 1.5px solid var(--border);
+  border-radius: 8px; font-family: 'Inter', sans-serif; font-size: 14px;
+  color: var(--dark); background: var(--light); outline: none; transition: border-color .2s;
+  box-sizing: border-box;
+}
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--rose); }
+.form-group textarea { resize: vertical; min-height: 130px; }
+.form-group.error input,
+.form-group.error textarea,
+.form-group.error select { border-color: #e84040; background: #fff5f5; }
+.error-msg { display: none; font-size: 12px; color: #e84040; margin-top: 5px; font-weight: 500; }
+.form-group.error .error-msg { display: block; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.submit-btn {
+  width: 100%; padding: 16px; background: var(--rose); color: var(--white);
+  border: none; border-radius: 30px; font-size: 13px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: all .2s;
+  box-shadow: 0 4px 16px rgba(232,84,122,0.3);
+}
+.submit-btn:hover { background: #c93d63; transform: translateY(-1px); }
+.submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+@media(max-width:900px){ .contact-form-side{padding:50px 28px;} .form-row{grid-template-columns:1fr;} .page-hero{padding:60px 24px;} }
+</style>
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="logo">NOVA<span>.</span>Studio</a>
+  <ul class="nav-links">
+    <li><a href="../index.html#about">Über uns</a></li>
+    <li><a href="../index.html#services">Leistungen</a></li>
+    <li><a href="../index.html#portfolio">Portfolio</a></li>
+    <li><a href="kontakt.html" class="active">Kontakt</a></li>
+  </ul>
+  <a href="kontakt.html" class="nav-cta">Jetzt anfragen</a>
+</nav>
+
+<section class="page-hero">
+  <p class="eyebrow">Kontakt</p>
+  <h1>Lass uns deine Marke<br><em>gemeinsam</em> erschaffen</h1>
+  <p>Erstes Gespräch kostenlos und unverbindlich. Wir melden uns innerhalb von 24 Stunden.</p>
+</section>
+
+<div class="contact-wrap">
+  <div class="contact-form-side">
+    <h2>Schreib uns</h2>
+    <form id="contactForm" novalidate>
+      <div class="form-row">
+        <div class="form-group" id="group-vorname">
+          <label for="vorname">Vorname *</label>
+          <input type="text" id="vorname" name="vorname" placeholder="Anna" autocomplete="given-name">
+          <span class="error-msg">Bitte gib deinen Vornamen ein.</span>
+        </div>
+        <div class="form-group" id="group-nachname">
+          <label for="nachname">Nachname *</label>
+          <input type="text" id="nachname" name="nachname" placeholder="Müller" autocomplete="family-name">
+          <span class="error-msg">Bitte gib deinen Nachnamen ein.</span>
+        </div>
+      </div>
+      <div class="form-group" id="group-email">
+        <label for="email">E-Mail *</label>
+        <input type="email" id="email" name="email" placeholder="anna@beispiel.de" autocomplete="email">
+        <span class="error-msg">Bitte gib eine gültige E-Mail-Adresse ein.</span>
+      </div>
+      <div class="form-group" id="group-unternehmen">
+        <label for="unternehmen">Unternehmen</label>
+        <input type="text" id="unternehmen" name="unternehmen" placeholder="Meine GmbH" autocomplete="organization">
+      </div>
+      <div class="form-group" id="group-interesse">
+        <label for="interesse">Interesse *</label>
+        <select id="interesse" name="interesse">
+          <option value="">-- Bitte wählen --</option>
+          <option value="brand">Brand Identity</option>
+          <option value="web">Webdesign &amp; Development</option>
+          <option value="social">Social Media Marketing</option>
+          <option value="content">Content Creation</option>
+          <option value="all">Alles davon</option>
+        </select>
+        <span class="error-msg">Bitte wähle ein Thema aus.</span>
+      </div>
+      <div class="form-group" id="group-nachricht">
+        <label for="nachricht">Nachricht *</label>
+        <textarea id="nachricht" name="nachricht" placeholder="Erzähl uns von deinem Projekt..."></textarea>
+        <span class="error-msg">Bitte schreib uns eine kurze Nachricht (min. 10 Zeichen).</span>
+      </div>
+      <button type="submit" class="submit-btn" id="submitBtn">Nachricht senden</button>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-brand">
+    <a href="../index.html" class="logo" style="color:#fff;">NOVA<span style="color:var(--rose)">.</span>Studio</a>
+    <p>Kreative Marketing-Agentur aus Berlin. Mutig, ehrlich, wirkungsvoll.</p>
+  </div>
+  <div class="foot-col">
+    <h5>Navigation</h5>
+    <ul>
+      <li><a href="../index.html#about">Über uns</a></li>
+      <li><a href="../index.html#services">Leistungen</a></li>
+      <li><a href="../index.html#portfolio">Portfolio</a></li>
+      <li><a href="kontakt.html">Kontakt</a></li>
+    </ul>
+  </div>
+  <div class="foot-col">
+    <h5>Kontakt</h5>
+    <ul>
+      <li><a href="mailto:hallo@novastudio.de">hallo@novastudio.de</a></li>
+      <li><a href="#">Musterstrasse 12, Berlin</a></li>
+      <li><a href="#">Instagram</a></li>
+    </ul>
+  </div>
+  <div class="foot-bottom">
+    <p>© 2026 NOVA Studio GmbH.</p>
+    <p>Impressum · Datenschutz</p>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script>
+(function() {
+  const form = document.getElementById('contactForm');
+  const submitBtn = document.getElementById('submitBtn');
+
+  function validateField(id, checkFn) {
+    const group = document.getElementById('group-' + id);
+    const el = document.getElementById(id);
+    if (!group || !el) return true;
+    const valid = checkFn(el.value.trim());
+    group.classList.toggle('error', !valid);
+    return valid;
+  }
+
+  function isValidEmail(v) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  }
+
+  // Live validation on blur
+  document.getElementById('vorname').addEventListener('blur', function() {
+    validateField('vorname', v => v.length > 0);
+  });
+  document.getElementById('nachname').addEventListener('blur', function() {
+    validateField('nachname', v => v.length > 0);
+  });
+  document.getElementById('email').addEventListener('blur', function() {
+    validateField('email', isValidEmail);
+  });
+  document.getElementById('interesse').addEventListener('change', function() {
+    validateField('interesse', v => v !== '');
+  });
+  document.getElementById('nachricht').addEventListener('blur', function() {
+    validateField('nachricht', v => v.length >= 10);
+  });
+
+  // Clear error on input
+  ['vorname','nachname','email','interesse','nachricht'].forEach(function(id) {
+    const el = document.getElementById(id);
+    el.addEventListener('input', function() {
+      const group = document.getElementById('group-' + id);
+      if (group) group.classList.remove('error');
+    });
+  });
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const v1 = validateField('vorname',   v => v.length > 0);
+    const v2 = validateField('nachname',  v => v.length > 0);
+    const v3 = validateField('email',     isValidEmail);
+    const v4 = validateField('interesse', v => v !== '');
+    const v5 = validateField('nachricht', v => v.length >= 10);
+
+    if (!v1 || !v2 || !v3 || !v4 || !v5) {
+      // Scroll to first error
+      const firstError = form.querySelector('.error');
+      if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    // All valid – show loading state, then redirect
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Wird gesendet…';
+
+    // Simulate short send delay, then go to thank-you page
+    setTimeout(function() {
+      window.location.href = 'danke.html';
+    }, 900);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Danke! – NOVA Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.thankyou-page {
+  margin-top: 70px;
+  min-height: calc(100vh - 70px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--blush) 0%, var(--cream) 60%, var(--white) 100%);
+  padding: 60px 24px;
+}
+.thankyou-card {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 64px 56px;
+  max-width: 560px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 16px 60px rgba(232,84,122,0.1);
+}
+.check-circle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--rose), #c93d63);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 32px;
+  animation: popIn .5s cubic-bezier(.34,1.56,.64,1) both;
+}
+@keyframes popIn {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+.check-circle svg {
+  width: 38px;
+  height: 38px;
+  stroke: white;
+  stroke-width: 3;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.check-circle svg path {
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  animation: drawCheck .4s .4s ease forwards;
+}
+@keyframes drawCheck {
+  to { stroke-dashoffset: 0; }
+}
+.thankyou-card .eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--rose);
+  margin-bottom: 12px;
+}
+.thankyou-card h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 900;
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+.thankyou-card h1 em { font-style: italic; color: var(--rose); }
+.thankyou-card p {
+  font-size: 15px;
+  color: var(--mid);
+  line-height: 1.75;
+  margin-bottom: 14px;
+}
+.thankyou-card .promise {
+  background: var(--blush);
+  border-radius: 10px;
+  padding: 16px 20px;
+  font-size: 13px;
+  color: var(--mid);
+  margin: 24px 0 36px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+}
+.thankyou-card .promise span { font-size: 20px; }
+.btn-group {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.btn-group a.btn {
+  display: inline-block;
+  background: var(--rose);
+  color: var(--white);
+  padding: 14px 32px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all .2s;
+  box-shadow: 0 4px 16px rgba(232,84,122,0.25);
+}
+.btn-group a.btn:hover { background: #c93d63; transform: translateY(-1px); }
+.btn-group a.btn-outline {
+  display: inline-block;
+  border: 2px solid var(--rose);
+  color: var(--rose);
+  padding: 12px 32px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all .2s;
+}
+.btn-group a.btn-outline:hover { background: var(--rose); color: var(--white); }
+@media(max-width:600px){
+  .thankyou-card { padding: 44px 28px; }
+  .btn-group { flex-direction: column; align-items: stretch; }
+  .btn-group a { text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html" class="logo">NOVA<span>.</span>Studio</a>
+  <ul class="nav-links">
+    <li><a href="../index.html#about">Über uns</a></li>
+    <li><a href="../index.html#services">Leistungen</a></li>
+    <li><a href="../index.html#portfolio">Portfolio</a></li>
+    <li><a href="kontakt.html">Kontakt</a></li>
+  </ul>
+  <a href="kontakt.html" class="nav-cta">Jetzt anfragen</a>
+</nav>
+
+<div class="thankyou-page">
+  <div class="thankyou-card">
+    <div class="check-circle">
+      <svg viewBox="0 0 38 38">
+        <path d="M8 19 L16 27 L30 12" />
+      </svg>
+    </div>
+    <p class="eyebrow">Nachricht erhalten</p>
+    <h1>Danke für deine<br><em>Anfrage!</em></h1>
+    <p>Wir haben deine Nachricht erhalten und freuen uns sehr auf das Gespräch mit dir.</p>
+    <div class="promise">
+      <span>⏱</span>
+      <span>Wir melden uns <strong>innerhalb von 24 Stunden</strong> persönlich bei dir – versprochen.</span>
+    </div>
+    <div class="btn-group">
+      <a href="../index.html" class="btn">Zur Startseite</a>
+      <a href="../index.html#portfolio" class="btn-outline">Unsere Arbeiten</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-brand">
+    <a href="../index.html" class="logo" style="color:#fff;">NOVA<span style="color:var(--rose)">.</span>Studio</a>
+    <p>Kreative Marketing-Agentur aus Berlin. Mutig, ehrlich, wirkungsvoll.</p>
+  </div>
+  <div class="foot-col">
+    <h5>Navigation</h5>
+    <ul>
+      <li><a href="../index.html#about">Über uns</a></li>
+      <li><a href="../index.html#services">Leistungen</a></li>
+      <li><a href="../index.html#portfolio">Portfolio</a></li>
+      <li><a href="kontakt.html">Kontakt</a></li>
+    </ul>
+  </div>
+  <div class="foot-col">
+    <h5>Kontakt</h5>
+    <ul>
+      <li><a href="mailto:hallo@novastudio.de">hallo@novastudio.de</a></li>
+      <li><a href="#">Musterstrasse 12, Berlin</a></li>
+      <li><a href="#">Instagram</a></li>
+    </ul>
+  </div>
+  <div class="foot-bottom">
+    <p>© 2026 NOVA Studio GmbH.</p>
+    <p>Impressum · Datenschutz</p>
+  </div>
+</footer>
+
+</body>
+</html>
